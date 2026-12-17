@@ -3,7 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yahia Elsayed | Web, Python & Graphic Design Portfolio</title>
+  <title>Yahia Elsayed | تصميم مواقع، أتمتة إكسيل، وتصميم سوشيال ميديا</title>
+  <meta name="description" content="مطور مواقع وبايثون ومصمم جرافيك: صفحات هبوط مربوطة بواتساب، سكربتات تنظيف ودمج Excel، وتصميمات إعلانية للسوشيال ميديا واليوتيوب — مع معاينة قبل الدفع." />
+
+  <!-- Favicon (SVG مضمّن من غير ملف إضافي) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b82f6'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='white'%3EYE%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / معاينة الرابط على فيسبوك وواتساب -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yahia-elsayed-programmer.github.io/portfolio/" />
+  <meta property="og:title" content="Yahia Elsayed | مواقع ويب • أتمتة بايثون • تصميم جرافيك" />
+  <meta property="og:description" content="شاهد نماذج حية لمتجر إلكتروني، سكربت دمج شيتات إكسيل، وتصميمات سوشيال ميديا. المعاينة قبل الدفع والتواصل مباشر على واتساب." />
+  <meta property="og:image" content="https://yahia-elsayed-programmer.github.io/portfolio/design-2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yahia Elsayed | مواقع ويب • أتمتة بايثون • تصميم جرافيك" />
+  <meta name="twitter:description" content="صفحات هبوط، سكربتات Excel ببايثون، وتصميمات إعلانية — جرّب النماذج قبل ما تطلب." />
+  <meta name="twitter:image" content="https://yahia-elsayed-programmer.github.io/portfolio/design-2.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
@@ -19,6 +35,7 @@
       --border: #1e293b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg);
@@ -26,6 +43,12 @@
       line-height: 1.7;
     }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .ltr-token {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      white-space: nowrap;
+    }
 
     /* Navbar */
     header {
@@ -45,7 +68,7 @@
     .logo {
       font-family: 'Inter', sans-serif;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--text);
       text-decoration: none;
       display: flex;
@@ -72,17 +95,19 @@
       display: inline-block;
     }
     .nav-btn:hover { background: #2563eb; }
+    .btn-wa { background: var(--accent); color: #fff; }
+    .btn-wa:hover { background: #059669; }
 
     /* Hero */
     .hero {
       text-align: center;
-      padding: 65px 20px 55px;
+      padding: 55px 20px 50px;
       border-bottom: 1px solid var(--border);
     }
     .avatar-wrap {
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 18px;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 16px;
       border-radius: 50%;
       padding: 4px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -106,27 +131,25 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .hero h1 {
       font-family: 'Inter', sans-serif;
-      font-size: clamp(2rem, 5vw, 2.9rem);
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
       margin-bottom: 8px;
       letter-spacing: -0.5px;
     }
-    .hero .bio-en {
-      font-family: 'Inter', sans-serif;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: clamp(0.92rem, 2.4vw, 1.1rem);
-      margin-bottom: 16px;
-      direction: ltr;
+    .hero .tagline-ar {
+      color: #60a5fa;
+      font-weight: 800;
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      margin-bottom: 14px;
     }
     .hero p {
       max-width: 650px;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
       color: var(--muted);
-      font-size: 1.03rem;
+      font-size: 1rem;
     }
     .hero-actions {
       display: flex;
@@ -146,20 +169,21 @@
       font-size: 0.9rem;
       cursor: pointer;
       transition: 0.2s;
+      display: inline-block;
     }
     .btn-outline:hover { border-color: var(--primary); }
 
     /* Sections */
-    section { padding: 60px 0; }
+    section { padding: 56px 0; scroll-margin-top: 76px; }
     .section-title {
       text-align: center;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       margin-bottom: 8px;
     }
     .section-sub {
       text-align: center;
       color: var(--muted);
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     /* Grids */
@@ -180,6 +204,8 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 26px;
+      display: flex;
+      flex-direction: column;
       transition: 0.25s;
     }
     .service-card:hover {
@@ -189,11 +215,22 @@
     }
     .service-icon {
       font-size: 1.8rem;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: inline-block;
     }
-    .service-card h3 { margin-bottom: 8px; font-size: 1.2rem; }
-    .service-card p { color: var(--muted); font-size: 0.95rem; }
+    .service-card h3 { margin-bottom: 8px; font-size: 1.18rem; }
+    .service-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; flex: 1; }
+    .price-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
 
     /* Filters */
     .filters {
@@ -201,7 +238,7 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
     .filter-btn {
       background: var(--card);
@@ -235,13 +272,13 @@
       border-color: var(--primary);
     }
     .project-thumb {
-      height: 205px;
+      height: 215px;
       position: relative;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
+      background: #040b18;
     }
     .project-thumb img {
       width: 100%;
@@ -249,7 +286,11 @@
       object-fit: cover;
       transition: 0.3s;
     }
-    .project-card:hover .project-thumb img { transform: scale(1.04); }
+    .project-thumb img.contain {
+      object-fit: contain;
+      background: #040b18;
+    }
+    .project-card:hover .project-thumb img { transform: scale(1.03); }
     .mock-preview {
       width: 100%;
       height: 100%;
@@ -260,11 +301,7 @@
     }
     .mock-web { background: linear-gradient(135deg, #1e3a8a, #0f172a); }
     .mock-py { background: linear-gradient(135deg, #065f46, #0f172a); }
-    .mock-bar {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .mock-bar { display: flex; gap: 6px; align-items: center; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.35); }
     .mock-box {
       background: rgba(15, 23, 42, 0.72);
@@ -280,10 +317,7 @@
       color: #fff;
       margin-bottom: 4px;
     }
-    .mock-box span {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-    }
+    .mock-box span { font-size: 0.82rem; color: #cbd5e1; }
     .project-body {
       padding: 22px;
       flex: 1;
@@ -296,7 +330,7 @@
       font-weight: 700;
       margin-bottom: 6px;
     }
-    .project-body h3 { margin-bottom: 8px; font-size: 1.15rem; }
+    .project-body h3 { margin-bottom: 8px; font-size: 1.13rem; }
     .project-body p {
       color: var(--muted);
       font-size: 0.92rem;
@@ -318,10 +352,7 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .project-link:hover {
-      background: var(--primary);
-      color: #fff;
-    }
+    .project-link:hover { background: var(--primary); color: #fff; }
 
     /* Workflow */
     .workflow {
@@ -345,7 +376,7 @@
     .step-num {
       color: var(--primary);
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       margin-bottom: 4px;
     }
 
@@ -355,7 +386,7 @@
       background: linear-gradient(180deg, var(--card), #0f172a);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 45px 20px;
+      padding: 42px 20px;
     }
     .contact-box h2 { margin-bottom: 10px; }
     .contact-box p { color: var(--muted); margin-bottom: 24px; }
@@ -395,19 +426,29 @@
       display: block;
       margin: 0 auto 14px;
     }
-    .modal-caption {
-      color: var(--text);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    .modal-caption { color: var(--text); font-weight: 700; margin-bottom: 12px; }
 
+    /* Footer */
     footer {
       text-align: center;
-      padding: 25px;
+      padding: 28px 20px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       border-top: 1px solid var(--border);
     }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .footer-links a:hover { color: var(--primary); }
   </style>
 </head>
 <body>
@@ -418,7 +459,7 @@
         <img src="avatar.jpg" alt="Yahia Elsayed" onerror="if(this.src.endsWith('avatar.jpg')) this.src='avatar.jpeg';" />
         <div>Yahia<span>Elsayed</span></div>
       </a>
-      <a href="#contact" class="nav-btn">اطلب خدمتك الآن</a>
+      <a href="#contact" class="nav-btn">اطلب خدمتك</a>
     </div>
   </header>
 
@@ -429,36 +470,39 @@
       </div>
       <span class="badge">● متاح لاستلام مشاريع جديدة</span>
       <h1>Yahia Elsayed</h1>
-      <div class="bio-en">Web &amp; Python Dev + Graphic Designer | Websites, Bots, Scripts, Posters &amp; Thumbnails</div>
+      <div class="tagline-ar">مواقع ويب سريعة • أتمتة شيتات إكسيل بـ&nbsp;<span class="ltr-token">Python</span> • تصميمات سوشيال ميديا</div>
       <p>
-        بساعد أصحاب المشاريع الصغيرة، المتاجر الإلكترونية، وصنّاع المحتوى في بناء مواقع سريعة، أتمتة المهام وشيتات الإكسيل بـ Python، وتصميم بوستات إعلانية احترافية تزود مبيعاتك.
+        بساعد أصحاب المشاريع والمتاجر الإلكترونية يجهزوا موقع مربوط بواتساب، ينظفوا شيتات المبيعات أوتوماتيك بـ&nbsp;<span class="ltr-token">Python</span>، ويعملوا إعلانات احترافية — وبتشوف معاينة شغالة قبل ما تدفع جنيه واحد.
       </p>
       <div class="hero-actions">
-        <a href="#portfolio" class="nav-btn">شوف نماذج الأعمال الحية</a>
-        <a href="#workflow" class="btn-outline">طريقة العمل والمعاينة</a>
+        <a href="https://wa.me/201201447283" target="_blank" rel="noopener" class="nav-btn btn-wa wa-link">ابعتلي على واتساب الآن</a>
+        <a href="#portfolio" class="btn-outline">جرّب نماذج الأعمال</a>
       </div>
     </div>
   </section>
 
   <section id="services">
     <div class="container">
-      <h2 class="section-title">الخدمات اللي بقدمها</h2>
-      <p class="section-sub">حلول عملية وسريعة مصممة خصيصاً لاحتياجات مشروعك</p>
+      <h2 class="section-title">الخدمات والأسعار التقريبية</h2>
+      <p class="section-sub">السعر النهائي بيتحدد بعد ما أعرف تفاصيل طلبك بالظبط</p>
       <div class="grid-3">
         <div class="service-card">
           <span class="service-icon">🌐</span>
           <h3>تصميم وبرمجة المواقع</h3>
-          <p>صفحات هبوط (Landing Pages) ومواقع تعريفية سريعة ومتجاوبة مع الموبايل بتصميم عصري وربط مباشر مع واتساب أو فيسبوك.</p>
+          <p>صفحات هبوط (<span class="ltr-token">Landing Pages</span>) ومواقع تعريفية سريعة متجاوبة مع الموبايل ومربوطة مباشرة بواتساب لاستقبال الأوردرات.</p>
+          <span class="price-badge">تبدأ من 600 ج.م</span>
         </div>
         <div class="service-card">
           <span class="service-icon">🐍</span>
-          <h3>برمجة Python وأتمتة المهام</h3>
-          <p>تنظيم ودمج ملفات Excel تلقائياً، سحب البيانات (Web Scraping)، وبوتات Telegram لخدمة العملاء وإدارة الجروبات.</p>
+          <h3>برمجة <span class="ltr-token">Python</span> وأتمتة المهام</h3>
+          <p>دمج وتنظيف شيتات <span class="ltr-token">Excel</span> تلقائياً، سحب البيانات، وبوتات <span class="ltr-token">Telegram</span> بسيطة حسب الطلب لتوفير وقتك.</p>
+          <span class="price-badge">تبدأ من 300 ج.م</span>
         </div>
         <div class="service-card">
           <span class="service-icon">🎨</span>
           <h3>تصميم الجرافيك والسوشيال ميديا</h3>
-          <p>بوستات إعلانية جذابة للمتاجر، بوسترات، أغلفة صفحات، وصور مصغرة (YouTube Thumbnails) ترفع نسبة النقر.</p>
+          <p>بوستات إعلانية للمتاجر، بوسترات، وصور مصغرة ليوتيوب (<span class="ltr-token">Thumbnails</span>) جاهزة للنشر والإعلانات الممولة.</p>
+          <span class="price-badge">تبدأ من 100 ج.م</span>
         </div>
       </div>
     </div>
@@ -483,16 +527,16 @@
             <div class="mock-preview mock-web">
               <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
               <div class="mock-box">
-                <strong>KairoStyle Store — متجر أونلاين</strong>
+                <strong>KairoStyle Store — نموذج متجر</strong>
                 <span>سلة مشتريات + طلب مباشر عبر واتساب</span>
               </div>
               <div style="font-size:0.78rem; color:#93c5fd; text-align:left; direction:ltr;">HTML5 • CSS3 • JavaScript</div>
             </div>
           </div>
           <div class="project-body">
-            <span class="tag">مواقع ويب • معاينة حية</span>
-            <h3>صفحة هبوط لمتجر ملابس مصري (KairoStyle)</h3>
-            <p>موقع متجاوب بالكامل للموبايل والكمبيوتر فيه عرض المنتجات بالأسعار، اختيار المقاس، وسلة مشتريات تبعت الأوردر جاهز على واتساب.</p>
+            <span class="tag">مواقع ويب • نموذج تجريبي حي</span>
+            <h3>صفحة هبوط لمتجر ملابس مصري <span class="ltr-token">(KairoStyle)</span></h3>
+            <p>موقع متجاوب بالكامل للموبايل والكمبيوتر فيه عرض المنتجات بالأسعار وسلة مشتريات تبعت الأوردر جاهز على واتساب.</p>
             <a href="store-demo.html" class="project-link">افتح الموقع وجرّبه لايف ←</a>
           </div>
         </div>
@@ -510,7 +554,7 @@
             </div>
           </div>
           <div class="project-body">
-            <span class="tag">بايثون وأتمتة • تجربة تفاعلية</span>
+            <span class="tag">بايثون وأتمتة • نموذج تفاعلي</span>
             <h3>سكربت دمج وتنظيف شيتات مبيعات المتاجر</h3>
             <p>أداة بتوفر ساعات من الشغل اليدوي: بتجمع شيتات الفروع، تمسح الأوردرات المكررة، وتطلع تقرير صافي المبيعات في ثانية واحدة.</p>
             <a href="python-demo.html" class="project-link">شغّل السكربت وشوف الكود ←</a>
@@ -520,12 +564,12 @@
         <!-- 3. Graphic Design 1 -->
         <div class="project-card" data-category="design">
           <div class="project-thumb">
-            <img src="design-1.jpg" alt="تصميم إعلان سوشيال ميديا PRO SOUND" onerror="if(this.src.endsWith('design-1.jpg')) this.src='design-1.jpeg';" />
+            <img class="contain" src="design-1.jpg" alt="تصميم إعلان سوشيال ميديا PRO SOUND" onerror="if(this.src.endsWith('design-1.jpg')) this.src='design-1.jpeg';" />
           </div>
           <div class="project-body">
-            <span class="tag">تصميم جرافيك • Social Media Ad</span>
-            <h3>بوستر إعلاني لمنتج إلكتروني (PRO SOUND)</h3>
-            <p>تصميم إعلان سوشيال ميديا (1080×1080) بإضاءة احترافية وتباين ألوان يبرز المنتج ويجذب انتباه العميل في الإعلانات الممولة.</p>
+            <span class="tag">تصميم جرافيك • نموذج إعلان</span>
+            <h3>بوستر إعلاني لمنتج إلكتروني <span class="ltr-token">(PRO SOUND)</span></h3>
+            <p>تصميم إعلان سوشيال ميديا (1080×1080) بإضاءة وتباين ألوان يبرز المنتج في الإعلانات الممولة — مع علامة مائية للمعاينة.</p>
             <button class="project-link" onclick="openModal('design-1.jpg', 'بوستر إعلاني لمنتج إلكتروني (نسخة معاينة بعلامة مائية)')">تكبير ومعاينة التصميم</button>
           </div>
         </div>
@@ -536,9 +580,9 @@
             <img src="design-2.jpg" alt="تصميم YouTube Thumbnail" onerror="if(this.src.endsWith('design-2.jpg')) this.src='design-2.jpeg';" />
           </div>
           <div class="project-body">
-            <span class="tag">تصميم جرافيك • YouTube Thumbnail</span>
-            <h3>صورة مصغرة لقناة تقنية وجيمنج (ULTIMATE PC)</h3>
-            <p>تصميم Thumbnail عالية التباين (16:9) مع عزل العناصر وإضاءة درامية وخطوط بارزة لزيادة نسبة النقر (CTR) على الفيديوهات.</p>
+            <span class="tag">تصميم جرافيك • <span class="ltr-token">YouTube Thumbnail</span></span>
+            <h3>صورة مصغرة لقناة تقنية وجيمنج <span class="ltr-token">(ULTIMATE PC)</span></h3>
+            <p>تصميم <span class="ltr-token">Thumbnail</span> عالية التباين (16:9) مع عزل العناصر وإضاءة درامية وخطوط بارزة لزيادة نسبة النقر.</p>
             <button class="project-link" onclick="openModal('design-2.jpg', 'تصميم YouTube Thumbnail احترافي (نسخة معاينة بعلامة مائية)')">تكبير ومعاينة التصميم</button>
           </div>
         </div>
@@ -566,7 +610,7 @@
           </div>
           <div class="step">
             <div class="step-num">04. التسليم النهائي</div>
-            <p>بعد تأكيد التحويل (InstaPay / محفظة إلكترونية) بتستلم الملفات الأصلية كاملة فوراً.</p>
+            <p>بعد تأكيد التحويل (<span class="ltr-token">InstaPay</span> / محفظة إلكترونية) بتستلم الملفات الأصلية كاملة فوراً.</p>
           </div>
         </div>
       </div>
@@ -579,7 +623,7 @@
         <h2>جاهز نبدأ في مشروعك؟</h2>
         <p>تواصل معايا مباشرة على واتساب أو فيسبوك وهرد عليك في أسرع وقت</p>
         <div class="hero-actions">
-          <a href="https://wa.me/201201447283" target="_blank" rel="noopener" class="nav-btn" style="background:#10b981;">تواصل واتساب مباشرة</a>
+          <a href="https://wa.me/201201447283" target="_blank" rel="noopener" class="nav-btn btn-wa wa-link">تواصل واتساب مباشرة</a>
           <a href="https://www.facebook.com/profile.php?id=61597567715218" target="_blank" rel="noopener" class="nav-btn">حساب فيسبوك (Yahia Elsayed)</a>
           <button class="btn-outline" onclick="copyPhone()">نسخ رقم الواتساب: 01201447283</button>
         </div>
@@ -601,10 +645,21 @@
   </div>
 
   <footer>
-    &copy; 2026 Yahia Elsayed. All Rights Reserved.
+    <div class="footer-links">
+      <a href="https://github.com/yahia-elsayed-programmer" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.facebook.com/profile.php?id=61597567715218" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://wa.me/201201447283" target="_blank" rel="noopener" class="wa-link">WhatsApp</a>
+    </div>
+    <div>&copy; 2026 Yahia Elsayed. All Rights Reserved.</div>
   </footer>
 
   <script>
+    // إضافة رسالة افتتاحية جاهزة على جميع أزرار واتساب
+    const waText = encodeURIComponent('أهلاً يحيى، شوفت البورتفوليو بتاعك وعايز أستفسر عن خدمة');
+    document.querySelectorAll('.wa-link').forEach(link => {
+      link.href = 'https://wa.me/201201447283?text=' + waText;
+    });
+
     function filterProjects(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');

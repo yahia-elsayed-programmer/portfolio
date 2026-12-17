@@ -65,6 +65,7 @@
       padding: 18px;
     }
     .sheet-box h3 { font-size: 1rem; color: #38bdf8; margin-bottom: 10px; }
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td {
       border: 1px solid #1e293b;
@@ -150,6 +151,10 @@
       color: #e2e8f0;
     }
     .code-comment { color: #64748b; }
+    @media (max-width: 600px) {
+      table { font-size: 0.78rem; }
+      th, td { padding: 6px; white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -166,21 +171,25 @@
     <div class="grid-2">
       <div class="sheet-box">
         <h3>📄 ملف 1: <span class="ltr-token">sales_alex.xlsx</span></h3>
-        <table>
-          <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th></tr>
-          <tr><td><span class="ltr-token">#101</span></td><td>أحمد محمود</td><td>650 ج.م</td></tr>
-          <tr><td><span class="ltr-token">#102</span></td><td>سارة علي</td><td>950 ج.م</td></tr>
-          <tr class="dup"><td><span class="ltr-token">#102</span><span class="dup-badge">مكرر</span></td><td>سارة علي</td><td>950 ج.م</td></tr>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th></tr>
+            <tr><td><span class="ltr-token">#101</span></td><td>أحمد محمود</td><td>650 ج.م</td></tr>
+            <tr><td><span class="ltr-token">#102</span></td><td>سارة علي</td><td>950 ج.م</td></tr>
+            <tr class="dup"><td><span class="ltr-token">#102</span><span class="dup-badge">مكرر</span></td><td>سارة علي</td><td>950 ج.م</td></tr>
+          </table>
+        </div>
       </div>
       <div class="sheet-box">
         <h3>📄 ملف 2: <span class="ltr-token">sales_cairo.xlsx</span></h3>
-        <table>
-          <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th></tr>
-          <tr><td><span class="ltr-token">#103</span></td><td>كريم حسن</td><td>1,250 ج.م</td></tr>
-          <tr><td><span class="ltr-token">#104</span></td><td>منى طارق</td><td>850 ج.م</td></tr>
-          <tr class="dup"><td><span class="ltr-token">#103</span><span class="dup-badge">مكرر</span></td><td>كريم حسن</td><td>1,250 ج.م</td></tr>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th></tr>
+            <tr><td><span class="ltr-token">#103</span></td><td>كريم حسن</td><td>1,250 ج.م</td></tr>
+            <tr><td><span class="ltr-token">#104</span></td><td>منى طارق</td><td>850 ج.م</td></tr>
+            <tr class="dup"><td><span class="ltr-token">#103</span><span class="dup-badge">مكرر</span></td><td>كريم حسن</td><td>1,250 ج.م</td></tr>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -195,16 +204,18 @@
         <div class="kpi"><span>صفوف مكررة تم حذفها</span><strong style="color:#f87171;">2 صف</strong></div>
         <div class="kpi"><span>إجمالي المبيعات الصافي</span><strong>3,700 ج.م</strong></div>
       </div>
-      <table>
-        <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr>
-        <tr><td><span class="ltr-token">#101</span></td><td>أحمد محمود</td><td>650 ج.م</td><td>تم التحقق</td></tr>
-        <tr><td><span class="ltr-token">#102</span></td><td>سارة علي</td><td>950 ج.م</td><td>تم التحقق</td></tr>
-        <tr><td><span class="ltr-token">#103</span></td><td>كريم حسن</td><td>1,250 ج.م</td><td>تم التحقق</td></tr>
-        <tr><td><span class="ltr-token">#104</span></td><td>منى طارق</td><td>850 ج.م</td><td>تم التحقق</td></tr>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr>
+          <tr><td><span class="ltr-token">#101</span></td><td>أحمد محمود</td><td>650 ج.م</td><td>تم التحقق</td></tr>
+          <tr><td><span class="ltr-token">#102</span></td><td>سارة علي</td><td>950 ج.م</td><td>تم التحقق</td></tr>
+          <tr><td><span class="ltr-token">#103</span></td><td>كريم حسن</td><td>1,250 ج.م</td><td>تم التحقق</td></tr>
+          <tr><td><span class="ltr-token">#104</span></td><td>منى طارق</td><td>850 ج.م</td><td>تم التحقق</td></tr>
+        </table>
+      </div>
     </div>
 
-    <h3 style="margin-bottom:10px;">كود البايثون الفعلي المستخدم <code class="inline-code">merge_sales.py</code>:</h3>
+    <h3 style="margin-bottom:10px;">كود البايثون <code class="inline-code">merge_sales.py</code></h3>
     <pre>import glob
 import pandas as pd
 

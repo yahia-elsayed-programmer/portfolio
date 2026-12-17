@@ -7,13 +7,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Cairo', sans-serif;
       background: #f8fafc;
       color: #0f172a;
       line-height: 1.6;
     }
-    /* Preview Bar */
     .preview-bar {
       background: #0f172a;
       color: #f8fafc;
@@ -117,8 +117,10 @@
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.15s;
     }
     .add-btn:hover { background: #1d4ed8; }
+    .add-btn:active { transform: scale(0.98); }
 
     /* Cart Box */
     .cart-panel {
@@ -127,8 +129,70 @@
       border-radius: 14px;
       padding: 24px;
       margin-bottom: 50px;
+      scroll-margin-top: 84px;
     }
-    .cart-items { margin: 14px 0; color: #334155; }
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .clear-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .clear-btn:hover { background: #fecaca; }
+    .cart-items { margin: 12px 0 16px; color: #334155; }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .cart-row:last-child { border-bottom: none; }
+    .cart-sub { font-size: 0.86rem; color: #64748b; }
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-num { min-width: 22px; text-align: center; font-weight: 700; }
+    .del-btn {
+      background: transparent;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    .del-btn:hover { background: #fee2e2; }
     .order-wa {
       background: #10b981;
       color: #fff;
@@ -141,14 +205,16 @@
       cursor: pointer;
       width: 100%;
     }
+    .order-wa:hover { background: #059669; }
     .order-preview {
       margin-top: 12px;
       background: #f1f5f9;
-      padding: 12px;
+      padding: 14px;
       border-radius: 8px;
       font-size: 0.9rem;
       display: none;
       white-space: pre-line;
+      border: 1px solid #cbd5e1;
     }
   </style>
 </head>
@@ -183,9 +249,9 @@
         <div class="card">
           <div class="prod-art" style="background:#dbeafe;">🧥</div>
           <div class="prod-info">
-            <h3>هودي أوفر سايز كحلي</h3>
+            <h3>جاكيت شتوي بيج</h3>
             <div class="price">650 ج.م</div>
-            <button class="add-btn" onclick="addToCart('هودي أوفر سايز كحلي', 650)">+ أضف للسلة</button>
+            <button class="add-btn" onclick="addToCart('جاكيت شتوي بيج', 650)">+ أضف للسلة</button>
           </div>
         </div>
         <div class="card">
@@ -216,9 +282,12 @@
     </div>
   </section>
 
-  <div class="container" id="cartSection">
-    <div class="cart-panel">
-      <h3>ملخص سلة المشتريات</h3>
+  <div class="container">
+    <div class="cart-panel" id="cartSection">
+      <div class="cart-head">
+        <h3>ملخص سلة المشتريات</h3>
+        <button class="clear-btn" id="clearBtn" onclick="clearCart()">تفريغ السلة</button>
+      </div>
       <div class="cart-items" id="cartList">السلة فارغة حالياً — أضف أي منتج لتجربة الطلب.</div>
       <div style="font-weight:800; margin-bottom:14px;">الإجمالي: <span id="total">0</span> ج.م</div>
       <button class="order-wa" onclick="simulateOrder()">إتمام الطلب (معاينة رسالة الواتساب الجاهزة)</button>
@@ -228,35 +297,85 @@
 
   <script>
     let cart = [];
+
     function addToCart(name, price) {
-      cart.push({ name, price });
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
       renderCart();
     }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      document.getElementById('orderBox').style.display = 'none';
+      renderCart();
+    }
+
     function renderCart() {
-      document.getElementById('count').textContent = cart.length;
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('count').textContent = totalCount;
+
       const list = document.getElementById('cartList');
+      const clearBtn = document.getElementById('clearBtn');
+
       if (cart.length === 0) {
         list.textContent = 'السلة فارغة حالياً — أضف أي منتج لتجربة الطلب.';
         document.getElementById('total').textContent = '0';
+        clearBtn.style.display = 'none';
+        document.getElementById('orderBox').style.display = 'none';
         return;
       }
+
+      clearBtn.style.display = 'inline-block';
       let sum = 0;
       list.innerHTML = cart.map((item, i) => {
-        sum += item.price;
-        return `<div>• ${item.name} — <strong>${item.price} ج.م</strong></div>`;
+        const lineTotal = item.price * item.qty;
+        sum += lineTotal;
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong>
+              <div class="cart-sub">${item.price.toLocaleString('en-US')} ج.م × ${item.qty} = ${lineTotal.toLocaleString('en-US')} ج.م</div>
+            </div>
+            <div class="cart-controls">
+              <button class="qty-btn" onclick="changeQty(${i}, -1)" title="تقليل">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i}, 1)" title="زيادة">+</button>
+              <button class="del-btn" onclick="removeItem(${i})" title="حذف">حذف</button>
+            </div>
+          </div>
+        `;
       }).join('');
-      document.getElementById('total').textContent = sum.toLocaleString();
+
+      document.getElementById('total').textContent = sum.toLocaleString('en-US');
     }
+
     function simulateOrder() {
       if (cart.length === 0) {
         alert('أضف منتج واحد على الأقل الأول عشان تشوف تجربة الطلب!');
         return;
       }
-      const sum = cart.reduce((a, b) => a + b.price, 0);
-      const itemsText = cart.map(i => `- ${i.name} (${i.price} ج.م)`).join('\n');
+      const sum = cart.reduce((a, b) => a + (b.price * b.qty), 0);
+      const itemsText = cart.map(i => `- ${i.name} (×${i.qty}) — ${(i.price * i.qty).toLocaleString('en-US')} ج.م`).join('\n');
       const box = document.getElementById('orderBox');
       box.style.display = 'block';
-      box.textContent = `رسالة الطلب اللي بتوصل للتاجر تلقائياً:\n\nأهلاً KairoStyle، عايز أطلب:\n${itemsText}\nالإجمالي: ${sum} ج.م`;
+      box.textContent = `رسالة الطلب اللي بتوصل للتاجر تلقائياً:\n\nأهلاً KairoStyle، عايز أطلب:\n${itemsText}\nالإجمالي: ${sum.toLocaleString('en-US')} ج.م`;
     }
   </script>
 </body>
