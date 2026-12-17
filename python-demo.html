@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Excel Automation | معاينة تفاعلية — Yahia Elsayed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #0b0f19;
+      color: #f1f5f9;
+      line-height: 1.6;
+    }
+    .preview-bar {
+      background: #131a2a;
+      border-bottom: 1px solid #1e293b;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .preview-bar a {
+      background: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 35px 20px; }
+    h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    .sub { color: #94a3b8; margin-bottom: 28px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .sheet-box {
+      background: #131a2a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .sheet-box h3 { font-size: 1rem; color: #38bdf8; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      border: 1px solid #1e293b;
+      padding: 8px;
+      text-align: right;
+    }
+    th { background: #0f172a; color: #94a3b8; }
+    .dup { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .run-btn {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto 24px;
+    }
+    .run-btn:hover { background: #059669; }
+    .terminal {
+      background: #050811;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: #34d399;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 24px;
+      display: none;
+      white-space: pre-line;
+    }
+    .result-box {
+      background: #131a2a;
+      border: 2px solid #10b981;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 32px;
+      display: none;
+    }
+    .kpis {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .kpi {
+      background: #0b0f19;
+      border: 1px solid #1e293b;
+      padding: 12px 18px;
+      border-radius: 10px;
+      flex: 1;
+      min-width: 160px;
+    }
+    .kpi span { display: block; color: #94a3b8; font-size: 0.82rem; }
+    .kpi strong { font-size: 1.25rem; color: #10b981; }
+    pre {
+      background: #050811;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-bar">
+    <span>معاينة تفاعلية لأداة بايثون — تطوير <strong>Yahia Elsayed</strong></span>
+    <a href="index.html">← رجوع للبورتفوليو</a>
+  </div>
+
+  <div class="container">
+    <h1>سكربت دمج وتنظيف شيتات المبيعات (Excel Automation)</h1>
+    <p class="sub">مثال حي: عندنا شيتين مبيعات فيهما صفوف مكررة (بالأحمر). اضغط على الزرار الأخضر لتشغيل السكربت.</p>
+
+    <div class="grid-2">
+      <div class="sheet-box">
+        <h3>📄 ملف 1: sales_alex.xlsx</h3>
+        <table>
+          <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th></tr>
+          <tr><td>#101</td><td>أحمد محمود</td><td>650 ج.م</td></tr>
+          <tr><td>#102</td><td>سارة علي</td><td>950 ج.م</td></tr>
+          <tr class="dup"><td>#102 (مكرر)</td><td>سارة علي</td><td>950 ج.م</td></tr>
+        </table>
+      </div>
+      <div class="sheet-box">
+        <h3>📄 ملف 2: sales_cairo.xlsx</h3>
+        <table>
+          <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th></tr>
+          <tr><td>#103</td><td>كريم حسن</td><td>1,250 ج.م</td></tr>
+          <tr><td>#104</td><td>منى طارق</td><td>850 ج.م</td></tr>
+          <tr class="dup"><td>#103 (مكرر)</td><td>كريم حسن</td><td>1,250 ج.م</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <button class="run-btn" onclick="runDemo()">▶ تشغيل سكربت البايثون الآن</button>
+
+    <div class="terminal" id="term"></div>
+
+    <div class="result-box" id="resBox">
+      <h3>✅ النتيجة النهائية: final_clean_report.xlsx</h3>
+      <div class="kpis">
+        <div class="kpi"><span>الأوردرات الصافية</span><strong>4 أوردرات</strong></div>
+        <div class="kpi"><span>صفوف مكررة تم حذفها</span><strong style="color:#f87171;">2 صف</strong></div>
+        <div class="kpi"><span>إجمالي المبيعات الصافي</span><strong>3,700 ج.م</strong></div>
+      </div>
+      <table>
+        <tr><th>رقم الأوردر</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr>
+        <tr><td>#101</td><td>أحمد محمود</td><td>650 ج.م</td><td>تم التحقق</td></tr>
+        <tr><td>#102</td><td>سارة علي</td><td>950 ج.م</td><td>تم التحقق</td></tr>
+        <tr><td>#103</td><td>كريم حسن</td><td>1,250 ج.م</td><td>تم التحقق</td></tr>
+        <tr><td>#104</td><td>منى طارق</td><td>850 ج.م</td><td>تم التحقق</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:10px;">كود البايثون الفعلي المستخدم (`merge_sales.py`):</h3>
+    <pre>import glob
+import pandas as pd
+
+# 1. قراءة كل ملفات الإكسيل في الفولدر
+files = glob.glob("sales_*.xlsx")
+df = pd.concat([pd.read_excel(f) for f in files], ignore_index=True)
+
+# 2. تنظيف المسافات وحذف الأوردرات المكررة
+df["Order_ID"] = df["Order_ID"].astype(str).str.strip()
+clean_df = df.drop_duplicates(subset=["Order_ID"])
+
+# 3. حفظ التقرير النهائي النظيف
+clean_df.to_excel("final_clean_report.xlsx", index=False)
+print(f"Done! Total Revenue: {clean_df['Amount'].sum()} EGP")</pre>
+  </div>
+
+  <script>
+    function runDemo() {
+      const term = document.getElementById('term');
+      const res = document.getElementById('resBox');
+      term.style.display = 'block';
+      res.style.display = 'none';
+      term.textContent = '> python merge_sales.py\nReading sales_alex.xlsx and sales_cairo.xlsx...';
+      setTimeout(() => {
+        term.textContent += '\nRemoving 2 duplicate rows...';
+      }, 450);
+      setTimeout(() => {
+        term.textContent += '\nExported final_clean_report.xlsx successfully in 0.14s!';
+        res.style.display = 'block';
+        res.scrollIntoView({ behavior: 'smooth' });
+      }, 950);
+    }
+  </script>
+</body>
+</html>
