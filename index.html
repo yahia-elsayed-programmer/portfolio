@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yahia Elsayed | تصميم مواقع، أتمتة إكسيل، وتصميم سوشيال ميديا</title>
+  <title>Yahia Elsayed | بشتغل في ال"python automation" و المواقع خبره 3 سنين"html,css,javascript" وكمان ديزاينر للوجوهات والصور والاعلانات</title>
   <meta name="description" content="مطور مواقع وبايثون ومصمم جرافيك: صفحات هبوط مربوطة بواتساب، سكربتات تنظيف ودمج Excel، وتصميمات إعلانية للسوشيال ميديا واليوتيوب — مع معاينة قبل الدفع." />
 
-  <!-- Favicon (SVG مضمّن من غير ملف إضافي) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b82f6'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='white'%3EYE%3C/text%3E%3C/svg%3E" />
 
-  <!-- Open Graph / معاينة الرابط على فيسبوك وواتساب -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yahia-elsayed-programmer.github.io/portfolio/" />
-  <meta property="og:title" content="Yahia Elsayed | مواقع ويب • أتمتة بايثون • تصميم جرافيك" />
+  <meta property="og:title" content="Yahia Elsayed | مواقع/websites • اوتوميشن بسيط بايثون • تصميم جرافيك" />
   <meta property="og:description" content="شاهد نماذج حية لمتجر إلكتروني، سكربت دمج شيتات إكسيل، وتصميمات سوشيال ميديا. المعاينة قبل الدفع والتواصل مباشر على واتساب." />
   <meta property="og:image" content="https://yahia-elsayed-programmer.github.io/portfolio/design-2.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,22 +24,73 @@
   <style>
     :root {
       --bg: #0b0f19;
-      --card: #131a2a;
-      --card-hover: #192236;
+      --card: rgba(19, 26, 42, 0.80);
+      --card-hover: rgba(25, 34, 54, 0.88);
       --primary: #3b82f6;
       --accent: #10b981;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #1e293b;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
+      min-height: 100vh;
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
+      overflow-x: clip;
     }
+
+    /* خلفية الفقاعات المتفاعلة */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(28px);
+      opacity: 0.34;
+    }
+
+    /* المؤشر المخصص (يعمل على الكمبيوتر فقط) */
+    #custom-cursor {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid #0077ff;
+      background: rgba(0, 119, 255, 0.15);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, border-radius 0.2s, background 0.2s, transform 0.2s, opacity 0.2s;
+      opacity: 0;
+      z-index: 9999;
+      will-change: transform, left, top;
+    }
+    #custom-cursor.hover-active {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: rgba(255, 0, 127, 0.2);
+      border-color: #ff007f;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      html, body, a, button, .filter-btn, .project-link, .interactive {
+        cursor: none;
+      }
+      #custom-cursor {
+        display: block;
+      }
+    }
+
     .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     .ltr-token {
       direction: ltr;
@@ -53,8 +102,8 @@
     /* Navbar */
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 15, 25, 0.84);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -93,10 +142,18 @@
       font-size: 0.9rem;
       transition: 0.2s;
       display: inline-block;
+      border: none;
+      font-family: 'Cairo', sans-serif;
     }
     .nav-btn:hover { background: #2563eb; }
     .btn-wa { background: var(--accent); color: #fff; }
     .btn-wa:hover { background: #059669; }
+
+    /* رفع المحتوى فوق الخلفية */
+    section, footer {
+      position: relative;
+      z-index: 1;
+    }
 
     /* Hero */
     .hero {
@@ -120,11 +177,11 @@
       object-fit: cover;
       object-position: center 20%;
       display: block;
-      background: var(--card);
+      background: #131a2a;
     }
     .badge {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(16, 185, 129, 0.14);
       color: var(--accent);
       border: 1px solid rgba(16, 185, 129, 0.3);
       padding: 4px 14px;
@@ -132,6 +189,7 @@
       font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 12px;
+      backdrop-filter: blur(8px);
     }
     .hero h1 {
       font-family: 'Inter', sans-serif;
@@ -148,7 +206,7 @@
     .hero p {
       max-width: 650px;
       margin: 0 auto 24px;
-      color: var(--muted);
+      color: #cbd5e1;
       font-size: 1rem;
     }
     .hero-actions {
@@ -160,6 +218,7 @@
     .btn-outline {
       border: 1px solid var(--border);
       background: var(--card);
+      backdrop-filter: blur(10px);
       color: var(--text);
       padding: 9px 20px;
       border-radius: 8px;
@@ -201,6 +260,7 @@
     /* Services */
     .service-card {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 26px;
@@ -242,6 +302,7 @@
     }
     .filter-btn {
       background: var(--card);
+      backdrop-filter: blur(10px);
       color: var(--muted);
       border: 1px solid var(--border);
       padding: 8px 18px;
@@ -260,6 +321,7 @@
     /* Project Cards */
     .project-card {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -357,6 +419,7 @@
     /* Workflow */
     .workflow {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 32px;
@@ -368,7 +431,7 @@
       margin-top: 20px;
     }
     .step {
-      background: var(--bg);
+      background: rgba(11, 15, 25, 0.75);
       padding: 18px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -383,7 +446,8 @@
     /* Contact */
     .contact-box {
       text-align: center;
-      background: linear-gradient(180deg, var(--card), #0f172a);
+      background: linear-gradient(180deg, rgba(19, 26, 42, 0.82), rgba(15, 23, 42, 0.88));
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 42px 20px;
@@ -413,7 +477,7 @@
     .modal-content {
       max-width: 820px;
       width: 100%;
-      background: var(--card);
+      background: rgba(19, 26, 42, 0.96);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -435,6 +499,8 @@
       color: var(--muted);
       font-size: 0.88rem;
       border-top: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.65);
+      backdrop-filter: blur(8px);
     }
     .footer-links {
       display: flex;
@@ -452,6 +518,9 @@
   </style>
 </head>
 <body>
+
+  <div id="custom-cursor"></div>
+  <canvas id="bg-canvas"></canvas>
 
   <header>
     <div class="container nav">
@@ -472,42 +541,42 @@
       <h1>Yahia Elsayed</h1>
       <div class="tagline-ar">مواقع ويب سريعة • أتمتة شيتات إكسيل بـ&nbsp;<span class="ltr-token">Python</span> • تصميمات سوشيال ميديا</div>
       <p>
-        بساعد أصحاب المشاريع والمتاجر الإلكترونية يجهزوا موقع مربوط بواتساب، ينظفوا شيتات المبيعات أوتوماتيك بـ&nbsp;<span class="ltr-token">Python</span>، ويعملوا إعلانات احترافية — وبتشوف معاينة شغالة قبل ما تدفع جنيه واحد.
+        بساعد أصحاب المشاريع في اوتوميشن بايثون زي بوتات تيليجرام بـ&nbsp;<span class="ltr-token">Python</span> وبعمل اعلانات بالفوتوشوب وكانفا — وبتشوف معاينة قبل ما تدفع اي حاجه
       </p>
       <div class="hero-actions">
-        <a href="https://wa.me/201201447283" target="_blank" rel="noopener" class="nav-btn btn-wa wa-link">ابعتلي على واتساب الآن</a>
-        <a href="#portfolio" class="btn-outline">جرّب نماذج الأعمال</a>
+        <a href="https://wa.me/201201447283" target="_blank" rel="noopener" class="nav-btn btn-wa wa-link">ابعتلي على واتساب ومش هتندم</a>
+        <a href="#portfolio" class="btn-outline">شوف النماذج البسيطه اللي عملتها</a>
       </div>
     </div>
   </section>
 
-<section id="services">
+  <section id="services">
     <div class="container">
-      <h2 class="section-title">الخدمات والأسعار التقريبية</h2>
-      <p class="section-sub">السعر النهائي بيتحدد بعد ما أعرف تفاصيل وحجم طلبك بالظبط</p>
+      <h2 class="section-title">الخدمه والاسعار التقريبية</h2>
+      <p class="section-sub">السعر النهائي بيتحدد بعد ما أعرف تفاصيل وحجم طلبك بالظبط وطبعا حضرتك بتناقش معايا السعر</p>
       <div class="grid-3">
         <div class="service-card">
           <span class="service-icon">🌐</span>
-          <h3>تصميم وبرمجة المواقع</h3>
-          <p>صفحات هبوط (<span class="ltr-token">Landing Pages</span>) ومواقع تعريفية سريعة متجاوبة مع الموبايل ومربوطة مباشرة بواتساب لاستقبال الأوردرات.</p>
+          <h3>تصميم المواقع وبرمجتها</h3>
+          <p>صفحات هبوط (<span class="ltr-token">Landing Pages</span>) هو عباره عن موقع تسوق الشخص يشتري وحطهم في العربيه ويكمل الاوردر او يأكده من الواتساب</p>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span class="price-badge" style="align-self:center;">تبدأ من 400 ج.م</span>
+            <span class="price-badge" style="align-self:center;">(مسموح بالفصال) تبدأ من 400 ج.م</span>
             <span style="font-size:0.8rem; font-weight:700; color:#6ee7b7;">عرض افتتاحي لأول 3 عملاء</span>
           </div>
         </div>
         <div class="service-card">
           <span class="service-icon">🐍</span>
-          <h3>برمجة <span class="ltr-token">Python</span> وأتمتة المهام</h3>
-          <p>دمج وتنظيف شيتات <span class="ltr-token">Excel</span> تلقائياً، سحب البيانات، وبوتات <span class="ltr-token">Telegram</span> بسيطة حسب الطلب لتوفير وقتك.</p>
+          <h3>برمجة <span class="ltr-token">Python</span> واوتوميشن المهام</h3>
+          <p>دمج وتنظيف الشيتات بتاعت الاكسيل <span class="ltr-token">Excel</span> تلقائي، سحب البيانات، وبوتات للتليجرام <span class="ltr-token">Telegram</span> بسيطة للرد التلقائي مثلا او حسب الطلب لتوفير وقتك.</p>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
             <span class="price-badge" style="align-self:center;">تبدأ من 200 ج.م</span>
-            <span style="font-size:0.8rem; font-weight:700; color:#6ee7b7;">عرض افتتاحي لأول 3 عملاء</span>
+            <span style="font-size:0.8rem; font-weight:700; color:#6ee7b7;">(مسموح بالفصال) عرض افتتاحي لأول 3 عملاء</span>
           </div>
         </div>
         <div class="service-card">
           <span class="service-icon">🎨</span>
-          <h3>تصميم الجرافيك والسوشيال ميديا</h3>
-          <p>بوستات إعلانية للمتاجر، بوسترات، وصور مصغرة ليوتيوب (<span class="ltr-token">Thumbnails</span>) جاهزة للنشر والإعلانات الممولة.</p>
+          <h3>تصميم الصور والاعلانات <span class="ltr-token">(Graphic design)</span></h3>
+          <p> بـوستات لاعلانات زي المطاعم والمشاريع وغيرهم,للقنوات اليوتيوب والسوشيال ميديا  وصور مصغره(<span class="ltr-token">Thumbnails</span>) جاهزه عشان تشيرها</p>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
             <span class="price-badge" style="align-self:center;">تبدأ من 50 ج.م</span>
             <span style="font-size:0.8rem; font-weight:700; color:#6ee7b7;">عرض افتتاحي لأول 3 عملاء</span>
@@ -519,13 +588,13 @@
 
   <section id="portfolio">
     <div class="container">
-      <h2 class="section-title">نماذج من الأعمال (اضغط للمعاينة)</h2>
-      <p class="section-sub">جرّب المواقع والسكربتات بنفسك أو كبّر التصميمات للمعاينة</p>
+      <h2 class="section-title">نمائج بسيطه عشان تشوف شغلي مثلا وفي اكتر من كده بكتير طبعا (اضغط للمعاينة)</h2>
+      <p class="section-sub">جرب المواقع والسكربتات من نفسك أو كبّر التصميمات للمعاينة</p>
 
       <div class="filters">
         <button class="filter-btn active" onclick="filterProjects('all', this)">الكل (4)</button>
         <button class="filter-btn" onclick="filterProjects('web', this)">مواقع ويب</button>
-        <button class="filter-btn" onclick="filterProjects('python', this)">بايثون وأتمتة</button>
+        <button class="filter-btn" onclick="filterProjects('python', this)">بايثون واوتوميشن</button>
         <button class="filter-btn" onclick="filterProjects('design', this)">تصميم جرافيك</button>
       </div>
 
@@ -536,7 +605,7 @@
             <div class="mock-preview mock-web">
               <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
               <div class="mock-box">
-                <strong>KairoStyle Store — نموذج متجر</strong>
+                <strong>yahia Store (مثلا) — نموذج متجر</strong>
                 <span>سلة مشتريات + طلب مباشر عبر واتساب</span>
               </div>
               <div style="font-size:0.78rem; color:#93c5fd; text-align:left; direction:ltr;">HTML5 • CSS3 • JavaScript</div>
@@ -544,9 +613,9 @@
           </div>
           <div class="project-body">
             <span class="tag">مواقع ويب • نموذج تجريبي حي</span>
-            <h3>صفحة هبوط لمتجر ملابس مصري <span class="ltr-token">(KairoStyle)</span></h3>
+            <h3>صفحة هبوط لمحل ملابس مصري <span class="ltr-token">(yahia store)</span></h3>
             <p>موقع متجاوب بالكامل للموبايل والكمبيوتر فيه عرض المنتجات بالأسعار وسلة مشتريات تبعت الأوردر جاهز على واتساب.</p>
-            <a href="store-demo.html" class="project-link">افتح الموقع وجرّبه لايف ←</a>
+            <a href="store-demo.html" class="project-link">افتح الموقع وجربه لايف ←</a>
           </div>
         </div>
 
@@ -556,14 +625,14 @@
             <div class="mock-preview mock-py">
               <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
               <div class="mock-box">
-                <strong>merge_sales.py — أتمتة الإكسيل</strong>
+                <strong>merge_sales.py — اوتوميشن الإكسيل</strong>
                 <span>دمج الشيتات + حذف المكرر + حساب صافي المبيعات</span>
               </div>
               <div style="font-size:0.78rem; color:#6ee7b7; text-align:left; direction:ltr;">Python • Pandas • OpenPyXL</div>
             </div>
           </div>
           <div class="project-body">
-            <span class="tag">بايثون وأتمتة • نموذج تفاعلي</span>
+            <span class="tag">بايثون واوتوميشن • نموذج تفاعلي</span>
             <h3>سكربت دمج وتنظيف شيتات مبيعات المتاجر</h3>
             <p>أداة بتوفر ساعات من الشغل اليدوي: بتجمع شيتات الفروع، تمسح الأوردرات المكررة، وتطلع تقرير صافي المبيعات في ثانية واحدة.</p>
             <a href="python-demo.html" class="project-link">شغّل السكربت وشوف الكود ←</a>
@@ -702,6 +771,168 @@
         document.getElementById('imgModal').classList.remove('open');
       }
     }
+
+    // خلفية الفقاعات RGB + المؤشر المخصص
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    const cursor = document.getElementById('custom-cursor');
+    const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const mouse = { x: -1000, y: -1000, radius: 150 };
+    let cursorHue = 200;
+
+    if (hasMouse) {
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+
+        cursor.style.opacity = '1';
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+
+        if (!cursor.classList.contains('hover-active')) {
+          cursorHue = (cursorHue + 2) % 360;
+          cursor.style.borderColor = `hsl(${cursorHue}, 90%, 50%)`;
+          cursor.style.background = `hsla(${cursorHue}, 90%, 50%, 0.15)`;
+        }
+      });
+
+      document.documentElement.addEventListener('mouseleave', () => {
+        cursor.style.opacity = '0';
+        mouse.x = -1000;
+        mouse.y = -1000;
+      });
+
+      document.querySelectorAll('a, button, .interactive, .filter-btn, .project-link').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.borderColor = '';
+          cursor.style.background = '';
+          cursor.classList.add('hover-active');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('hover-active');
+        });
+      });
+    }
+
+    class Bubble {
+      constructor(tier) {
+        this.tier = tier;
+
+        if (tier === 'large') {
+          this.radius = Math.random() * 70 + 70;
+          this.baseSpeed = 1.1;
+          this.pushStrength = 1.4;
+          this.maxSpeed = 2.2;
+        } else if (tier === 'mini') {
+          this.radius = Math.random() * 22 + 22;
+          this.baseSpeed = 2.0;
+          this.pushStrength = 3.2;
+          this.maxSpeed = 4.0;
+        } else {
+          this.radius = Math.random() * 10 + 10;
+          this.baseSpeed = 2.8;
+          this.pushStrength = 4.8;
+          this.maxSpeed = 5.5;
+        }
+
+        this.x = Math.random() * Math.max(1, width - this.radius * 2) + this.radius;
+        this.y = Math.random() * Math.max(1, height - this.radius * 2) + this.radius;
+
+        this.vx = (Math.random() - 0.5) * this.baseSpeed * 2;
+        this.vy = (Math.random() - 0.5) * this.baseSpeed * 2;
+
+        this.hue = Math.random() * 360;
+        this.hueSpeed = Math.random() * 0.8 + 0.3;
+      }
+
+      update() {
+        this.hue = (this.hue + this.hueSpeed) % 360;
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x - this.radius <= 0) {
+          this.x = this.radius;
+          this.vx *= -1;
+        } else if (this.x + this.radius >= width) {
+          this.x = width - this.radius;
+          this.vx *= -1;
+        }
+
+        if (this.y - this.radius <= 0) {
+          this.y = this.radius;
+          this.vy *= -1;
+        } else if (this.y + this.radius >= height) {
+          this.y = height - this.radius;
+          this.vy *= -1;
+        }
+
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance > 0 && distance < mouse.radius + this.radius) {
+          const angle = Math.atan2(dy, dx);
+          const force = (mouse.radius + this.radius - distance) / (mouse.radius + this.radius);
+
+          this.vx += Math.cos(angle) * force * this.pushStrength * 0.25;
+          this.vy += Math.sin(angle) * force * this.pushStrength * 0.25;
+        }
+
+        const currentSpeed = Math.hypot(this.vx, this.vy);
+        if (currentSpeed > this.maxSpeed) {
+          this.vx = (this.vx / currentSpeed) * this.maxSpeed;
+          this.vy = (this.vy / currentSpeed) * this.maxSpeed;
+        }
+      }
+
+      draw() {
+        const gradient = ctx.createRadialGradient(
+          this.x, this.y, this.radius * 0.05,
+          this.x, this.y, this.radius
+        );
+
+        gradient.addColorStop(0, `hsla(${this.hue}, 95%, 62%, 0.75)`);
+        gradient.addColorStop(0.5, `hsla(${(this.hue + 90) % 360}, 95%, 65%, 0.45)`);
+        gradient.addColorStop(1, `hsla(${(this.hue + 180) % 360}, 95%, 70%, 0)`);
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+      }
+    }
+
+    // تقليل العدد تلقائياً على شاشات الموبايل للحفاظ على السلاسة
+    const isSmallScreen = window.innerWidth < 768;
+    const largeCount = isSmallScreen ? 4 : 7;
+    const miniCount = isSmallScreen ? 10 : 18;
+    const tinyCount = isSmallScreen ? 20 : 45;
+
+    const bubbles = [];
+    for (let i = 0; i < largeCount; i++) bubbles.push(new Bubble('large'));
+    for (let i = 0; i < miniCount; i++) bubbles.push(new Bubble('mini'));
+    for (let i = 0; i < tinyCount; i++) bubbles.push(new Bubble('tiny'));
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      bubbles.forEach(bubble => {
+        bubble.update();
+        bubble.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    animate();
   </script>
 </body>
 </html>
