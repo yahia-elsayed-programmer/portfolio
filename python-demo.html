@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أداة دمج شيتات المبيعات - Yahia Elsayed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, sans-serif;
+      background: #f3f4f6;
+      color: #1f2328;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .top {
+      background: #fff;
+      border-bottom: 1px solid #d8dee4;
+      padding: 11px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .top a {
+      color: #1d6f42;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .top a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1060px;
+      margin: 28px auto 60px;
+      padding: 0 16px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .intro {
+      color: #57606a;
+      font-size: 14.5px;
+      margin-bottom: 20px;
+    }
+
+    /* شكل شريط أدوات بسيط */
+    .toolbar {
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .checks input {
+      accent-color: #1d6f42;
+      width: 15px;
+      height: 15px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      padding: 7px 14px;
+      border: 1px solid #c9d1d9;
+      background: #f6f8fa;
+      color: #24292f;
+    }
+
+    button:hover { background: #eaeef2; }
+
+    .btn-run {
+      background: #1d6f42;
+      border-color: #185c37;
+      color: #fff;
+      padding: 7px 18px;
+    }
+
+    .btn-run:hover { background: #185c37; }
+
+    /* الشيتين جنب بعض */
+    .sheets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .sheets { grid-template-columns: 1fr; }
+    }
+
+    .sheet {
+      background: #fff;
+      border: 1px solid #c9d1d9;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .sheet-bar {
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .fname {
+      font-family: Consolas, 'Courier New', monospace;
+      font-weight: 700;
+      color: #1d6f42;
+      direction: ltr;
+    }
+
+    .mini-btn {
+      padding: 2px 9px;
+      font-size: 12px;
+      background: #fff;
+    }
+
+    .scroll-x { overflow-x: auto; }
+
+    table.grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.grid th,
+    table.grid td {
+      border: 1px solid #dfe3e8;
+      padding: 0;
+      height: 33px;
+    }
+
+    table.grid th {
+      background: #f1f3f5;
+      color: #57606a;
+      font-weight: 600;
+      font-size: 12px;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    table.grid tr.col-names th {
+      background: #fafafa;
+      color: #24292f;
+      font-size: 13px;
+      text-align: right;
+      padding: 0 9px;
+    }
+
+    td.rnum {
+      width: 30px;
+      background: #f1f3f5;
+      color: #6e7781;
+      text-align: center;
+      font-size: 12px;
+      font-family: Consolas, monospace;
+      user-select: none;
+    }
+
+    td.cell-input input {
+      width: 100%;
+      height: 100%;
+      border: 2px solid transparent;
+      background: transparent;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: inherit;
+      outline: none;
+    }
+
+    td.cell-input input:focus {
+      border-color: #1d6f42;
+      background: #fff;
+    }
+
+    td.cell-input input.ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+
+    td.del-col {
+      width: 28px;
+      text-align: center;
+    }
+
+    .del-row {
+      border: none;
+      background: transparent;
+      color: #8c959f;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .del-row:hover {
+      background: transparent;
+      color: #cf222e;
+    }
+
+    tr.row-dup td:not(.rnum) { background: #fff1f2; }
+    tr.row-empty td:not(.rnum) { background: #fff8db; }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #57606a;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      margin-left: 5px;
+      vertical-align: middle;
+      border: 1px solid #d0d7de;
+    }
+
+    /* شيت النتيجة */
+    .output-wrap {
+      display: none;
+      margin-bottom: 28px;
+    }
+
+    .output-wrap.show { display: block; }
+
+    .out-table td {
+      padding: 6px 10px !important;
+    }
+
+    .excel-status {
+      background: #1d6f42;
+      color: #fff;
+      padding: 7px 14px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-nums {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .status-nums span b { font-weight: 700; }
+
+    .csv-link {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 3px 11px;
+      font-size: 12.5px;
+    }
+
+    .csv-link:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .run-log {
+      margin-top: 8px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12.5px;
+      color: #57606a;
+      direction: ltr;
+      text-align: left;
+      background: #eef1f4;
+      border: 1px solid #d8dee4;
+      border-radius: 5px;
+      padding: 8px 12px;
+      white-space: pre-wrap;
+    }
+
+    /* صندوق الكود */
+    .code-box {
+      background: #fff;
+      border: 1px solid #c9d1d9;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 26px;
+    }
+
+    .code-top {
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      background: #fbfcfd;
+      color: #24292f;
+    }
+
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top">
+    <span><strong>Yahia Elsayed</strong> — مشروع أتمتة إكسيل بالبايثون</span>
+    <a href="index.html">← الرجوع للبورتفوليو</a>
+  </div>
+
+  <div class="page">
+    <h1>دمج وتنظيف شيتات المبيعات</h1>
+    <p class="intro">
+      تقدر تعدل البيانات جوه أي خلية أو تزود صفوف بنفسك، وبعدها اضغط تشغيل عشان تشوف الشيت النهائي بعد الدمج.
+    </p>
+
+    <div class="toolbar">
+      <div class="checks">
+        <label><input type="checkbox" id="cDedup" checked> حذف الأوردرات المكررة</label>
+        <label><input type="checkbox" id="cTrim" checked> مسح المسافات الزيادة</label>
+        <label><input type="checkbox" id="cEmpty" checked> تجاهل الصفوف اللي مبلغها فاضي</label>
+      </div>
+      <div class="btns">
+        <button type="button" id="resetBtn">رجّع البيانات الأصلية</button>
+        <button type="button" class="btn-run" id="runBtn">تشغيل merge_sales.py</button>
+      </div>
+    </div>
+
+    <div class="sheets">
+      <div class="sheet">
+        <div class="sheet-bar">
+          <span class="fname">sales_alex.xlsx</span>
+          <button type="button" class="mini-btn" onclick="addRow('alex')">+ صف</button>
+        </div>
+        <div class="scroll-x">
+          <table class="grid">
+            <thead>
+              <tr>
+                <th></th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th></th>
+              </tr>
+              <tr class="col-names">
+                <th></th>
+                <th>Order_ID</th>
+                <th>العميل</th>
+                <th>المبلغ</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="alexBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="sheet-bar">
+          <span class="fname">sales_cairo.xlsx</span>
+          <button type="button" class="mini-btn" onclick="addRow('cairo')">+ صف</button>
+        </div>
+        <div class="scroll-x">
+          <table class="grid">
+            <thead>
+              <tr>
+                <th></th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th></th>
+              </tr>
+              <tr class="col-names">
+                <th></th>
+                <th>Order_ID</th>
+                <th>العميل</th>
+                <th>المبلغ</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cairoBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:#fff1f2;"></i> صف مكرر</span>
+      <span><i class="dot" style="background:#fff8db;"></i> مبلغ ناقص أو غلط</span>
+      <span>* الصف رقم 3 في شيت إسكندرية فيه مسافات حوالين رقم الأوردر (<span class="ltr-inline">" #102 "</span>)</span>
+    </div>
+
+    <div class="output-wrap" id="outputWrap">
+      <div class="sheet">
+        <div class="sheet-bar">
+          <span class="fname">final_clean_report.xlsx</span>
+          <span style="color:#57606a; font-size:12.5px;">التقرير النهائي بعد التنظيف</span>
+        </div>
+        <div class="scroll-x">
+          <table class="grid out-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+              </tr>
+              <tr class="col-names">
+                <th></th>
+                <th>Order_ID</th>
+                <th>العميل</th>
+                <th>الفرع</th>
+                <th>المبلغ</th>
+              </tr>
+            </thead>
+            <tbody id="outBody"></tbody>
+          </table>
+        </div>
+        <div class="excel-status">
+          <div class="status-nums">
+            <span>الأوردرات: <b id="stCount">0</b></span>
+            <span>المحذوف: <b id="stDropped">0</b></span>
+            <span>الإجمالي: <b id="stSum">0 ج.م</b></span>
+          </div>
+          <button type="button" class="csv-link" id="csvBtn">تحميل CSV</button>
+        </div>
+      </div>
+      <div class="run-log" id="runLog"></div>
+    </div>
+
+    <div class="code-box">
+      <div class="code-top">
+        <span>كود السكربت: <span class="ltr-inline">merge_sales.py</span></span>
+        <button type="button" class="mini-btn" id="copyBtn">نسخ</button>
+      </div>
+      <pre id="pyCode">import glob
+import os
+import pandas as pd
+
+files = glob.glob("sales_*.xlsx")
+tables = []
+
+for f in files:
+    temp = pd.read_excel(f)
+    temp["Branch"] = os.path.basename(f).replace("sales_", "").replace(".xlsx", "")
+    tables.append(temp)
+
+df = pd.concat(tables, ignore_index=True)
+
+df["Order_ID"] = df["Order_ID"].astype(str).str.strip()
+df["Customer"] = df["Customer"].astype(str).str.strip()
+df["Amount"] = pd.to_numeric(df["Amount"], errors="coerce")
+
+df = df.dropna(subset=["Order_ID", "Amount"])
+df = df[df["Amount"] > 0]
+df = df.drop_duplicates(subset=["Order_ID"], keep="first")
+
+df.to_excel("final_clean_report.xlsx", index=False)
+print(f"Saved {len(df)} rows | Total: {df['Amount'].sum():,.0f} EGP")</pre>
+    </div>
+  </div>
+
+  <script>
+    const defaultData = {
+      alex: [
+        { id: '#101', name: 'أحمد محمود', amount: '650' },
+        { id: '#102', name: 'سارة علي', amount: '950' },
+        { id: ' #102 ', name: 'سارة علي', amount: '950' },
+        { id: '#105', name: 'يوسف عادل', amount: '' }
+      ],
+      cairo: [
+        { id: '#103', name: 'كريم حسن', amount: '1250' },
+        { id: '#104', name: 'منى طارق', amount: '850' },
+        { id: '#103', name: 'كريم حسن', amount: '1250' },
+        { id: '#102', name: 'سارة علي', amount: '950' }
+      ]
+    };
+
+    let data = {
+      alex: defaultData.alex.map(x => ({ ...x })),
+      cairo: defaultData.cairo.map(x => ({ ...x }))
+    };
+
+    let lastOutput = [];
+
+    function renderSheet(key) {
+      const tbody = document.getElementById(key + 'Body');
+      tbody.innerHTML = '';
+
+      data[key].forEach((row, i) => {
+        const tr = document.createElement('tr');
+        tr.dataset.sheet = key;
+        tr.dataset.index = i;
+
+        tr.innerHTML = `
+          <td class="rnum">${i + 1}</td>
+          <td class="cell-input"><input class="ltr" type="text" value="${escapeAttr(row.id)}"></td>
+          <td class="cell-input"><input type="text" value="${escapeAttr(row.name)}"></td>
+          <td class="cell-input"><input class="ltr" type="text" value="${escapeAttr(row.amount)}"></td>
+          <td class="del-col"><button type="button" class="del-row" title="مسح الصف">×</button></td>
+        `;
+
+        const inputs = tr.querySelectorAll('input');
+        inputs[0].addEventListener('input', e => { data[key][i].id = e.target.value; updateMarks(); });
+        inputs[1].addEventListener('input', e => { data[key][i].name = e.target.value; });
+        inputs[2].addEventListener('input', e => { data[key][i].amount = e.target.value; updateMarks(); });
+
+        tr.querySelector('.del-row').addEventListener('click', () => {
+          data[key].splice(i, 1);
+          renderSheet(key);
+          updateMarks();
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeAttr(val) {
+      return String(val).replace(/"/g, '&quot;');
+    }
+
+    function updateMarks() {
+      const seen = new Set();
+      const useTrim = document.getElementById('cTrim').checked;
+
+      ['alex', 'cairo'].forEach(key => {
+        const rows = document.getElementById(key + 'Body').querySelectorAll('tr');
+        data[key].forEach((row, i) => {
+          const tr = rows[i];
+          if (!tr) return;
+
+          tr.classList.remove('row-dup', 'row-empty');
+
+          const idVal = useTrim ? row.id.trim() : row.id;
+          const num = parseFloat(String(row.amount).replace(/,/g, ''));
+
+          if (!idVal || isNaN(num) || num <= 0) {
+            tr.classList.add('row-empty');
+            return;
+          }
+
+          if (seen.has(idVal)) {
+            tr.classList.add('row-dup');
+          } else {
+            seen.add(idVal);
+          }
+        });
+      });
+    }
+
+    function addRow(key) {
+      data[key].push({ id: '#106', name: 'عميل جديد', amount: '500' });
+      renderSheet(key);
+      updateMarks();
+    }
+
+    function runMerge() {
+      const t0 = performance.now();
+      const dedup = document.getElementById('cDedup').checked;
+      const trim = document.getElementById('cTrim').checked;
+      const dropEmpty = document.getElementById('cEmpty').checked;
+
+      const all = [
+        ...data.alex.map(r => ({ ...r, branch: 'alex' })),
+        ...data.cairo.map(r => ({ ...r, branch: 'cairo' }))
+      ];
+
+      const seen = new Set();
+      const clean = [];
+      let dupCount = 0;
+      let emptyCount = 0;
+      let trimmedCount = 0;
+
+      for (const r of all) {
+        let id = r.id;
+        let name = r.name;
+
+        if (trim) {
+          if (id !== id.trim() || name !== name.trim()) trimmedCount++;
+          id = id.trim();
+          name = name.trim();
+        }
+
+        const amount = parseFloat(String(r.amount).replace(/,/g, ''));
+        const invalid = !id || isNaN(amount) || amount <= 0;
+
+        if (dropEmpty && invalid) {
+          emptyCount++;
+          continue;
+        }
+
+        if (dedup) {
+          if (seen.has(id)) {
+            dupCount++;
+            continue;
+          }
+          seen.add(id);
+        }
+
+        clean.push({
+          id: id || '-',
+          name: name || '-',
+          branch: r.branch === 'alex' ? 'الإسكندرية' : 'القاهرة',
+          amount: isNaN(amount) ? 0 : amount
+        });
+      }
+
+      lastOutput = clean;
+      const total = clean.reduce((s, r) => s + r.amount, 0);
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+
+      const outBody = document.getElementById('outBody');
+      outBody.innerHTML = clean.map((r, i) => `
+        <tr>
+          <td class="rnum">${i + 1}</td>
+          <td class="ltr-inline" style="display:table-cell; text-align:left;">${r.id}</td>
+          <td>${r.name}</td>
+          <td>${r.branch}</td>
+          <td>${r.amount.toLocaleString('en-US')} ج.م</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('stCount').textContent = clean.length;
+      document.getElementById('stDropped').textContent = all.length - clean.length;
+      document.getElementById('stSum').textContent = total.toLocaleString('en-US') + ' ج.م';
+
+      document.getElementById('runLog').textContent =
+        `> python merge_sales.py\n` +
+        `Read ${all.length} rows | trimmed: ${trimmedCount} | invalid: ${emptyCount} | duplicates: ${dupCount}\n` +
+        `Saved ${clean.length} rows to final_clean_report.xlsx (${total.toLocaleString('en-US')} EGP) in ${ms}ms`;
+
+      const wrap = document.getElementById('outputWrap');
+      wrap.classList.add('show');
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('runBtn').addEventListener('click', runMerge);
+    document.getElementById('cTrim').addEventListener('change', updateMarks);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      data.alex = defaultData.alex.map(x => ({ ...x }));
+      data.cairo = defaultData.cairo.map(x => ({ ...x }));
+      document.getElementById('cDedup').checked = true;
+      document.getElementById('cTrim').checked = true;
+      document.getElementById('cEmpty').checked = true;
+      document.getElementById('outputWrap').classList.remove('show');
+      renderSheet('alex');
+      renderSheet('cairo');
+      updateMarks();
+    });
+
+    document.getElementById('csvBtn').addEventListener('click', () => {
+      if (!lastOutput.length) return;
+      const rows = [
+        'Order_ID,Customer,Branch,Amount',
+        ...lastOutput.map(r => `"${r.id.replace(/"/g, '""')}","${r.name.replace(/"/g, '""')}","${r.branch}",${r.amount}`)
+      ];
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'final_clean_report.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const text = document.getElementById('pyCode').innerText;
+      const btn = document.getElementById('copyBtn');
+      const done = () => {
+        btn.textContent = 'اتنسخ';
+        setTimeout(() => btn.textContent = 'نسخ', 1400);
+      };
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        done();
+      }
+    });
+
+    renderSheet('alex');
+    renderSheet('cairo');
+    updateMarks();
+  </script>
+</body>
+</html>
